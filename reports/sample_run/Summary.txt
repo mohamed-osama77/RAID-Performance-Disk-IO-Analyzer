@@ -1,0 +1,27 @@
+Latency = 30000 / RPM (ms)
+Transfer = IO bytes / (rate x 10^6) x 1000 (ms)
+Service time = seek + latency + transfer
+Disk IOPS = 1000 / service time
+Disk load = IOPS x read% + IOPS x write% x penalty
+Penalty: RAID0=1, RAID1=2, RAID5=4, RAID6=6, RAID10=2
+Measured times include Python and file overhead, so compare levels, not absolute speed.
+
+RAID 5, 4 disks
+
+Rotational latency = 2.00 ms
+Service time = 7.10 ms
+IOPS per disk = 140.8
+Write penalty = 4
+Disk load = 1200x0.67 + 1200x0.33x4 = 2388 IOPS
+Disks for performance = 17
+Disks for capacity (raw) = 3
+Raw = 800 GB, Usable = 600 GB
+
+ RunID    RAID  NumDisks  BlockSizeKB  TotalBlocks  TotalTime_s  IOPS_effective  Throughput_MBps  UsableCapacity_GB  DiskLoad_IOPS  WriteTime_s  ReadTime_s
+    11  RAID 0         4           64           99     0.441310      453.196082        29.364827              800.0         1200.0     0.221820    0.219490
+    12  RAID 1         4           64           99     1.832073      432.297119         7.073404              200.0         1596.0     0.958623    0.873450
+    13  RAID 5         4           64           99     0.605629      435.910250        21.397569              600.0         2388.0     0.315691    0.289938
+    14  RAID 6         4           64           99     0.906709      441.156058        14.292347              400.0         3180.0     0.461932    0.444777
+    15 RAID 10         4           64           99     0.942595      424.360260        13.748205              400.0         1596.0     0.496379    0.446216
+
+{'TotalTime_s': {'mean': 0.5605179853999971, 'std': 0.4411888066653689, 'median': 0.4489543230000095, 'min': 0.12594296299999996, 'max': 1.8320732770000063}, 'IOPS_effective': {'mean': 429.9700431601888, 'std': 19.630866447188296, 'median': 435.91025007535586, 'min': 385.8967988918193, 'max': 453.19608175187693}, 'Throughput_MBps': {'mean': 16.441617727805532, 'std': 7.332249884185668, 'median': 14.292346767688555, 'min': 7.073403756655502, 'max': 29.364826521230412}}

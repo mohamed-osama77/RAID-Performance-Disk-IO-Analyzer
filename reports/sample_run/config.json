@@ -1,0 +1,14 @@
+{
+  "disks": 4,
+  "size": 200.0,
+  "rpm": 15000,
+  "seek": 5.0,
+  "rate": 40.0,
+  "iops": 1200.0,
+  "read": 67.0,
+  "io": 4.0,
+  "strip": 64,
+  "blocks": 100,
+  "fail": 0,
+  "level": "RAID 10"
+}
